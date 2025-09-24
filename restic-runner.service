@@ -1,0 +1,12 @@
+[Unit]
+Description=Restic Backup Service
+
+[Service]
+ExecStart=/usr/local/bin/restic-runner repo backup /home/roland
+User=root
+ReadOnlyPaths=/
+ReadWritePaths=/tmp
+LoadCredentialEncrypted=restic_secret.cred:/etc/credstore/restic_secret.cred
+
+[Install]
+WantedBy=multi-user.target
