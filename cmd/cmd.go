@@ -23,6 +23,11 @@ func Cmd() {
 				Action: actions.Env,
 			},
 			{
+				Name:   "save-password",
+				Usage:  "save the restic password to OpenBao",
+				Action: actions.SavePassword,
+			},
+			{
 				Name:   "init",
 				Usage:  "create a new S3 bucket and repository",
 				Action: actions.Init,
@@ -35,11 +40,6 @@ func Cmd() {
 						Name:   "backup",
 						Usage:  "takes a snapshot",
 						Action: actions.Backup,
-					},
-					{
-						Name:   "update-password",
-						Usage:  "writes a new password to credstore",
-						Action: actions.UpdateRepositoryPassword,
 					},
 					{
 						Name:   "name",

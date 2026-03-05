@@ -5,6 +5,34 @@ designed to be used with minio or other S3 like storage.
 
 The purpose of this tool is to standardize creating new buckets and repositories.
 
+## Infrastructure
+
+Restic runner will store its data in S3 buckets.
+Currently this is configured to use garage.
+However any S3 backend should work with little modification.
+
+To keep sensitive information off the machine directly,
+Restic will pull secrets from OpenBao.
+
+### Common Data
+
+Store common data in openbao at path: `/kv/common/restic`
+
+* AWS_ENDPOINT - s3.example.net
+* AWS_ACCESS_KEY_ID - Restic Key ID
+* AWS_SECRET_ACCESS_KEY - Restic Secret Key
+
+```bash
+# Note: to generate a key (in docker):
+docker exec garage /garage key create my-key
+```
+
+### Repository Specific Data
+
+OpenBao will create an entry automatically in `/kv/{hostname}/restic`
+with the KEY of `RESTIC_SECRET` which will contain
+the repository secret required to unlock the repository.
+
 ## Installing
 
 Copy the binary `restic-runner` to `/usr/local/bin/`

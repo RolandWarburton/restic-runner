@@ -16,8 +16,14 @@ func Init(ctx context.Context, cmd *cli.Command) error {
 	}
 	ui.BannerGray(fmt.Sprintf("OPERATING ON BUCKET: %s", bucketName))
 
-	minioClient := lib.MakeClient(ctx)
-	_, err = lib.CreateBucketIfNotExist(ctx, minioClient)
+	// save the restic repository password to openbao
+	// if the password already exists then it will not overwrite it
+	if err = lib.SaveResticPasswordToOpenBao(); err != nil {
+		return err
+	}
+
+	client := lib.MakeGarageClient(ctx)
+	_, err = lib.CreateBucketIfNotExist(ctx, client)
 	if err != nil {
 		return err
 	}

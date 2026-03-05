@@ -30,13 +30,16 @@ func Checkhealth(ctx context.Context, c *cli.Command) error {
 		ui.BannerGreen("Machine ID is defined")
 	}
 
-	// check S3/minio server
-	client := lib.MakeClient(ctx)
-	_, err = client.ListBuckets(ctx)
+	// check S3/garage server
+	environment, err := lib.ReadEnvironment()
+	if err != nil {
+		return fmt.Errorf("failed to read environment: %w", err)
+	}
+	_, err = lib.ListBuckets(ctx)
 	if err != nil {
 		return fmt.Errorf("failed to contact server: %w", err)
 	} else {
-		ui.BannerGreen(fmt.Sprintf("Established connection to endpoint: %s", client.EndpointURL()))
+		ui.BannerGreen(fmt.Sprintf("Established connection to endpoint: %s", environment.AWS_ENDPOINT))
 	}
 
 	// check bucket exists
@@ -44,7 +47,7 @@ func Checkhealth(ctx context.Context, c *cli.Command) error {
 	if err != nil {
 		return fmt.Errorf("failed to get bucket name: %w", err)
 	}
-	bucketExists, err := client.BucketExists(ctx, bucketName)
+	bucketExists, err := lib.BucketExists(ctx, bucketName)
 	if err != nil {
 		return fmt.Errorf("repository bucket %s not exist: %w", bucketName, err)
 	} else if bucketExists {
